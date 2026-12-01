@@ -1,4 +1,25 @@
 {
-  "plansDirectory": ".claude/plans",
-  "model": "sonnet"
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m http.server *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git commit *)",
+      "Bash(* --version)"
+    ],
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ],
+    "ask": [
+      "Bash(git reset *)",
+      "Bash(rm *)"
+    ],
+    "defaultMode": "plan"
+  },
+  "outputStyle": "Teacher"
 }
