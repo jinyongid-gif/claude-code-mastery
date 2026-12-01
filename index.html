@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍길동 | Frontend Developer 이력서</title>
+  <meta name="description" content="홍길동의 개발자 웹 이력서. 기술 스택, 경력, 프로젝트, SNS 링크를 확인할 수 있습니다.">
+  <meta name="theme-color" content="#09090b">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="홍길동 | Frontend Developer 이력서">
+  <meta property="og:description" content="기술 스택, 경력, 프로젝트, SNS 링크를 확인할 수 있는 개발자 웹 이력서">
+  <meta property="og:type" content="website">
+
+  <!-- 폰트: 본문 Pretendard, 라벨·코드 JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <!-- 다크 모드 기본 적용: 저장값이 'light'가 아니면 다크로 시작 (본문 렌더 전 실행으로 깜빡임 방지) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      try {
+        var isDark = localStorage.getItem('theme') !== 'light';
+        root.classList.toggle('dark', isDark);
+        if (meta && !isDark) meta.setAttribute('content', '#fafafa');
+      } catch (e) {
+        root.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            /* 색 값은 css/style.css의 :root / .dark 토큰을 참조 */
+            bg: 'rgb(var(--bg) / <alpha-value>)',
+            surface: 'rgb(var(--surface) / <alpha-value>)',
+            'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
+            line: 'rgb(var(--line) / <alpha-value>)',
+            'line-strong': 'rgb(var(--line-strong) / <alpha-value>)',
+            fg: 'rgb(var(--fg) / <alpha-value>)',
+            muted: 'rgb(var(--muted) / <alpha-value>)',
+            subtle: 'rgb(var(--subtle) / <alpha-value>)',
+            ok: 'rgb(var(--accent-ok) / <alpha-value>)'
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', '"Apple SD Gothic Neo"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body class="bg-bg font-sans text-fg antialiased">
+
+  <!-- 내비게이션 -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6" aria-label="주요 메뉴">
+      <a href="#top" class="flex items-center gap-2 font-semibold tracking-tight">
+        <span class="h-2 w-2 rounded-full bg-fg" aria-hidden="true"></span>HK.dev
+      </a>
+
+      <div class="nav-desktop hidden items-center gap-7 text-sm md:flex">
+        <a href="#about" class="nav-link text-muted transition hover:text-fg">About</a>
+        <a href="#skills" class="nav-link text-muted transition hover:text-fg">Skills</a>
+        <a href="#experience" class="nav-link text-muted transition hover:text-fg">Experience</a>
+        <a href="#projects" class="nav-link text-muted transition hover:text-fg">Projects</a>
+        <a href="#education" class="nav-link text-muted transition hover:text-fg">Education</a>
+        <a href="#sns" class="nav-link text-muted transition hover:text-fg">SNS</a>
+        <a href="#contact" class="nav-link text-muted transition hover:text-fg">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <button id="theme-toggle" type="button"
+                class="grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg"
+                aria-label="라이트 모드로 전환">
+          <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button id="menu-toggle" type="button"
+                class="grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg md:hidden"
+                aria-controls="mobile-menu" aria-expanded="false" aria-label="메뉴 열기">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 모바일 메뉴 -->
+    <div id="mobile-menu" class="hidden border-t border-line bg-bg px-6 md:hidden">
+      <ul class="flex flex-col divide-y divide-line text-sm">
+        <li><a href="#about" class="nav-link block py-3 text-muted hover:text-fg">About</a></li>
+        <li><a href="#skills" class="nav-link block py-3 text-muted hover:text-fg">Skills</a></li>
+        <li><a href="#experience" class="nav-link block py-3 text-muted hover:text-fg">Experience</a></li>
+        <li><a href="#projects" class="nav-link block py-3 text-muted hover:text-fg">Projects</a></li>
+        <li><a href="#education" class="nav-link block py-3 text-muted hover:text-fg">Education</a></li>
+        <li><a href="#sns" class="nav-link block py-3 text-muted hover:text-fg">SNS</a></li>
+        <li><a href="#contact" class="nav-link block py-3 text-muted hover:text-fg">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-6 pt-28">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-12 md:px-12 md:py-20">
+      <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1 text-xs text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true"></span>
+            Available for work
+          </span>
+
+          <p class="mt-8 font-mono text-sm uppercase tracking-widest text-subtle">Frontend Developer</p>
+          <h1 class="mt-3 text-5xl font-bold tracking-tight md:text-7xl">홍길동</h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-muted md:text-lg">
+            사용자 경험을 중요하게 생각하며, 읽기 쉬운 코드와 빠른 화면을 만드는 프론트엔드 개발자입니다.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" class="btn-primary">Contact</a>
+            <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub</a>
+          </div>
+
+          <dl class="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-8">
+            <div>
+              <dt class="text-xs text-subtle">경력</dt>
+              <dd class="mt-1 text-2xl font-semibold tracking-tight">5년+</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-subtle">프로젝트</dt>
+              <dd class="mt-1 text-2xl font-semibold tracking-tight">12+</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-subtle">로딩 시간 단축</dt>
+              <dd class="mt-1 text-2xl font-semibold tracking-tight">40%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-[280px] order-first lg:order-last lg:max-w-none">
+          <div class="overflow-hidden rounded-3xl border border-line bg-bg p-3">
+            <img src="assets/images/profile.svg" alt="홍길동 프로필 사진"
+                 class="aspect-square w-full rounded-2xl object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="reveal section">
+      <div class="grid gap-10 lg:grid-cols-3">
+        <div>
+          <p class="eyebrow">01 — About</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">About</h2>
+        </div>
+        <div class="space-y-4 text-base leading-7 text-muted lg:col-span-2">
+          <p>안녕하세요. 웹 서비스의 화면 구현부터 성능 개선까지 프론트엔드 전반을 담당해 온 개발자 홍길동입니다.</p>
+          <p>컴포넌트 기반 설계와 접근성을 중요하게 생각하며, 팀원과 함께 문제를 정의하고 작게 검증하는 과정을 선호합니다.</p>
+          <div class="pt-4">
+            <p class="text-sm text-subtle">관심 분야</p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li class="skill-badge">디자인 시스템</li>
+              <li class="skill-badge">웹 성능 최적화</li>
+              <li class="skill-badge">사용자 인터페이스 애니메이션</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal section">
+      <div class="mb-12">
+        <p class="eyebrow">02 — Skills</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Skills</h2>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card p-6">
+          <h3 class="text-sm font-semibold">Languages</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li class="skill-badge">HTML5</li>
+            <li class="skill-badge">CSS3</li>
+            <li class="skill-badge">JavaScript (ES6+)</li>
+            <li class="skill-badge">TypeScript</li>
+          </ul>
+        </div>
+        <div class="card p-6">
+          <h3 class="text-sm font-semibold">Frameworks &amp; Libraries</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li class="skill-badge">React</li>
+            <li class="skill-badge">Next.js</li>
+            <li class="skill-badge">Tailwind CSS</li>
+          </ul>
+        </div>
+        <div class="card p-6">
+          <h3 class="text-sm font-semibold">Tools</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li class="skill-badge">Git / GitHub</li>
+            <li class="skill-badge">Vite</li>
+            <li class="skill-badge">Figma</li>
+          </ul>
+        </div>
+        <div class="card p-6">
+          <h3 class="text-sm font-semibold">Others</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li class="skill-badge">REST API</li>
+            <li class="skill-badge">Web Accessibility</li>
+            <li class="skill-badge">Performance</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="reveal section">
+      <div class="mb-12">
+        <p class="eyebrow">03 — Experience</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Experience</h2>
+      </div>
+      <ol class="relative space-y-6 border-l border-line pl-8">
+        <li class="card relative grid gap-4 p-6 md:grid-cols-[160px_1fr]">
+          <span class="absolute -left-[37px] top-7 h-2.5 w-2.5 rounded-full bg-fg" aria-hidden="true"></span>
+          <time class="font-mono text-sm text-subtle">2023.03 – 현재</time>
+          <div>
+            <h3 class="text-lg font-semibold">Frontend Developer · ABC Company</h3>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted">
+              <li>React 기반 관리자 페이지 개발 및 컴포넌트 라이브러리 구축</li>
+              <li>번들 최적화와 이미지 지연 로딩으로 초기 로딩 시간 약 40% 단축</li>
+              <li>디자이너, 백엔드 개발자와 협업하여 API 명세 및 UI 가이드 정립</li>
+            </ul>
+          </div>
+        </li>
+        <li class="card relative grid gap-4 p-6 md:grid-cols-[160px_1fr]">
+          <span class="absolute -left-[37px] top-7 h-2.5 w-2.5 rounded-full bg-subtle" aria-hidden="true"></span>
+          <time class="font-mono text-sm text-subtle">2021.01 – 2023.02</time>
+          <div>
+            <h3 class="text-lg font-semibold">Web Developer · XYZ Studio</h3>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted">
+              <li>반응형 웹사이트 및 랜딩 페이지 10여 건 제작</li>
+              <li>jQuery 기반 레거시 코드를 Vanilla JS 모듈 구조로 리팩터링</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal section">
+      <div class="mb-12">
+        <p class="eyebrow">04 — Projects</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Projects</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="card group flex flex-col overflow-hidden hover:border-line-strong">
+          <div class="overflow-hidden border-b border-line">
+            <img src="assets/images/project-1.svg" alt="할 일 관리 앱 화면 스크린샷"
+                 class="aspect-video w-full object-cover transition duration-500 group-hover:scale-105">
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-semibold">할 일 관리 앱</h3>
+            <p class="mt-2 flex-1 text-sm leading-6 text-muted">드래그 앤 드롭으로 할 일을 정렬하고 로컬 저장소에 보관하는 SPA입니다.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-muted">
+              <li class="rounded-md border border-line px-2 py-1">React</li>
+              <li class="rounded-md border border-line px-2 py-1">Tailwind CSS</li>
+              <li class="rounded-md border border-line px-2 py-1">localStorage</li>
+            </ul>
+            <div class="mt-6 flex gap-5 text-sm font-medium">
+              <a href="https://github.com/username/todo-app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 underline-offset-4 hover:underline">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://example.com/todo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 underline-offset-4 hover:underline">Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card group flex flex-col overflow-hidden hover:border-line-strong">
+          <div class="overflow-hidden border-b border-line">
+            <img src="assets/images/project-2.svg" alt="포트폴리오 사이트 화면 스크린샷"
+                 class="aspect-video w-full object-cover transition duration-500 group-hover:scale-105">
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-semibold">디자인 포트폴리오 사이트</h3>
+            <p class="mt-2 flex-1 text-sm leading-6 text-muted">작품 이미지를 갤러리 형태로 보여주고, 모달로 상세 내용을 확인하는 사이트입니다.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-muted">
+              <li class="rounded-md border border-line px-2 py-1">HTML</li>
+              <li class="rounded-md border border-line px-2 py-1">CSS</li>
+              <li class="rounded-md border border-line px-2 py-1">JavaScript</li>
+            </ul>
+            <div class="mt-6 flex gap-5 text-sm font-medium">
+              <a href="https://github.com/username/portfolio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 underline-offset-4 hover:underline">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://example.com/portfolio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 underline-offset-4 hover:underline">Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="reveal section">
+      <div class="mb-12">
+        <p class="eyebrow">05 — Education</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Education</h2>
+      </div>
+      <div class="card grid gap-4 p-6 md:grid-cols-[160px_1fr] md:p-8">
+        <time class="font-mono text-sm text-subtle">2017.03 – 2021.02</time>
+        <div>
+          <h3 class="text-lg font-semibold">OO대학교 컴퓨터공학과</h3>
+          <p class="mt-1 text-sm leading-6 text-muted">학사 졸업 · 웹 프로그래밍, 자료구조, 운영체제 수강</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SNS -->
+    <section id="sns" class="reveal section">
+      <div class="mb-12">
+        <p class="eyebrow">06 — SNS</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">SNS</h2>
+        <p class="mt-4 text-muted">코드, 영상, 일상 기록을 여러 채널에서 공유하고 있습니다.</p>
+      </div>
+      <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <li>
+          <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필 열기"
+             class="sns-card">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@username" target="_blank" rel="noopener noreferrer" aria-label="YouTube 채널 열기"
+             class="sns-card">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram 프로필 열기"
+             class="sns-card">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/username" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn 프로필 열기"
+             class="sns-card">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M8 11v5M8 8v.01M12 16v-5m0 2a2 2 0 0 1 4 0v3"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/username" target="_blank" rel="noopener noreferrer" aria-label="X 프로필 열기"
+             class="sns-card">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 4l16 16M20 4L4 20"/>
+            </svg>
+            <span>X</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://blog.example.com" target="_blank" rel="noopener noreferrer" aria-label="블로그 열기"
+             class="sns-card">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+            <span>Blog</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal section">
+      <div class="relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-14 text-center md:px-12 md:py-20">
+        <div class="glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="relative">
+          <p class="eyebrow">07 — Contact</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Contact</h2>
+          <p class="mx-auto mt-4 max-w-md text-muted">프로젝트 제안이나 채용 관련 문의는 언제든지 환영합니다.</p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="mailto:hong@example.com" class="btn-primary">hong@example.com</a>
+            <button id="copy-email" type="button" class="btn-ghost">이메일 복사</button>
+          </div>
+          <p id="copy-status" class="mt-4 min-h-[1.25rem] text-sm text-subtle" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-8 border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 홍길동. Built with HTML, CSS, JavaScript &amp; Tailwind CSS.</p>
+      <a href="#top" class="transition hover:text-fg">맨 위로 ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>

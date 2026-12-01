@@ -1,0 +1,247 @@
+/* ==========================================================
+   디자인 토큰
+   RGB 채널로 정의해 index.html의 tailwind.config에서 알파 값을 쓸 수 있게 합니다.
+   색을 바꾸려면 이 블록의 변수만 수정하면 됩니다.
+   ========================================================== */
+:root {
+  --bg: 250 250 250;
+  --surface: 255 255 255;
+  --surface-2: 244 244 245;
+  --line: 228 228 231;
+  --line-strong: 212 212 216;
+  --fg: 9 9 11;
+  --muted: 82 82 91;
+  --subtle: 113 113 122;
+  --accent-ok: 16 185 129;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+
+/* 다크 모드 (기본값). 헤드 스크립트와 토글이 <html>에 .dark를 붙입니다. */
+.dark {
+  --bg: 9 9 11;
+  --surface: 17 17 19;
+  --surface-2: 24 24 27;
+  --line: 39 39 42;
+  --line-strong: 63 63 70;
+  --fg: 250 250 250;
+  --muted: 161 161 170;
+  --subtle: 139 139 149;
+  --accent-ok: 52 211 153;
+  color-scheme: dark;
+}
+
+/* ==========================================================
+   기본
+   ========================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 고정 헤더에 섹션 제목이 가려지지 않도록 앵커 위치 보정 */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+::selection {
+  background: rgb(var(--fg));
+  color: rgb(var(--bg));
+}
+
+/* 키보드 포커스: 전역 통일 */
+:focus-visible {
+  outline: 2px solid rgb(var(--fg));
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   레이아웃 헬퍼
+   ========================================================== */
+.section {
+  padding-block: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 6rem;
+  }
+}
+
+/* 모노 라벨 (eyebrow): "01 — About" 같은 섹션 번호 */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgb(var(--subtle));
+}
+
+/* 히어로·연락처 패널 위쪽의 은은한 모노톤 광원 */
+.glow {
+  background: radial-gradient(60% 90% at 50% 0%, rgb(var(--fg) / 0.07), transparent 70%);
+}
+
+/* 히어로 배경 격자 */
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--fg) / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--fg) / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
+}
+
+/* ==========================================================
+   컴포넌트
+   ========================================================== */
+
+/* 공통 카드 (padding은 마크업의 Tailwind p-* 로 지정) */
+.card {
+  border: 1px solid rgb(var(--line));
+  background-color: rgb(var(--surface));
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* 기술 스택 뱃지 */
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(var(--line));
+  border-radius: 9999px;
+  background-color: rgb(var(--surface));
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: rgb(var(--muted));
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.skill-badge:hover {
+  border-color: rgb(var(--line-strong));
+  color: rgb(var(--fg));
+}
+
+/* SNS 카드 */
+.sns-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: 1rem;
+  background-color: rgb(var(--surface));
+  padding: 1.25rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(var(--muted));
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.sns-card:hover {
+  border-color: rgb(var(--line-strong));
+  color: rgb(var(--fg));
+}
+
+/* 버튼 */
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: rgb(var(--fg));
+  color: rgb(var(--bg));
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.btn-ghost {
+  border: 1px solid rgb(var(--line-strong));
+  color: rgb(var(--fg));
+}
+
+.btn-ghost:hover {
+  background-color: rgb(var(--surface-2));
+}
+
+/* ==========================================================
+   내비게이션
+   ========================================================== */
+.nav-desktop .nav-link {
+  position: relative;
+}
+
+.nav-link.is-active {
+  color: rgb(var(--fg));
+  font-weight: 600;
+}
+
+/* 데스크톱 내비에서만 현재 섹션 밑줄 표시 */
+.nav-desktop .nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: rgb(var(--fg));
+}
+
+/* ==========================================================
+   스크롤 페이드인
+   ========================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================
+   모션 축소 설정 시 애니메이션 비활성화
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card,
+  .sns-card,
+  .skill-badge,
+  .btn-primary,
+  .btn-ghost,
+  .group img {
+    transition: none;
+  }
+}
